@@ -1,8 +1,14 @@
 services:
   web:
-    image: php:8.3-apache
+    build: .
     ports:
       - "8080:80"
+      - "8443:443"
     volumes:
       - ./sites:/var/www:ro
       - ./vhosts:/etc/apache2/sites-enabled:ro
+      - ./certs:/etc/apache2/certs:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "apachectl", "-t"]
+      interval: 30s
